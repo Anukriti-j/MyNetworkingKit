@@ -1,10 +1,10 @@
 import Foundation
 
-internal protocol APIService {
+public protocol APIService {
     func request<T: Codable>(endpoint: String, response: T.Type) async throws -> T
 }
 
-public final class APIClient: APIService {
+open class APIClient: APIService {
     public init() {}
     
     public func request<T: Codable>(endpoint: String, response: T.Type) async throws -> T {
